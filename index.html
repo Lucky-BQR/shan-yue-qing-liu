@@ -88,7 +88,7 @@
         </div>
         <div class="lock-error" id="lock-error"></div>
       </div>
-      <div class="lock-foot" id="lock-foot">未解锁前不含任何明文 · 不区分大小写 · 关闭自动上锁</div>
+      <div class="lock-foot" id="lock-foot">未解锁前不含任何明文 · 区分大小写 · 10万轮高强度加密</div>
     </div>
   </div>
   <div id="app-root"></div>
@@ -894,7 +894,7 @@
           });
         }
 
-        tryDecrypt(cleanPwd, true);
+        tryDecrypt(cleanPwd, false);
       }
 
       // 初始化锁屏界面与主题色

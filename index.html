@@ -92,9 +92,9 @@
   <div id="app-root"></div>
 
   <script id="lock-boot-script">
-    var VAULT_BUILD_ID = "99bd11ca";
-    var VAULT_CORE_BYTES = 490048;
-    var VAULT_CACHE_NAME = "life-manual-vault-v4";
+    var VAULT_BUILD_ID = "d8f31a52";
+    var VAULT_CORE_BYTES = 490051;
+    var VAULT_CACHE_NAME = "shan-yue-qing-liu-vault-v4";
 
 (function(global) {
   'use strict';
@@ -665,8 +665,8 @@
         // 在 GitHub Pages 上优先尝试亚洲高速 CDN（并强校验 VQZ4 buildId 防旧缓存），失败或旧包自动回退同源
         if (host.indexOf('github.io') !== -1) {
           return [
-            { url: 'https://fastly.jsdelivr.net/gh/Lucky-BQR/my-life-manual@main/' + fileName + q, label: '高速线路 1', timeout: 6500 },
-            { url: 'https://cdn.jsdelivr.net/gh/Lucky-BQR/my-life-manual@main/' + fileName + q, label: '高速线路 2', timeout: 7000 },
+            { url: 'https://fastly.jsdelivr.net/gh/Lucky-BQR/shan-yue-qing-liu@main/' + fileName + q, label: '高速线路 1', timeout: 6500 },
+            { url: 'https://cdn.jsdelivr.net/gh/Lucky-BQR/shan-yue-qing-liu@main/' + fileName + q, label: '高速线路 2', timeout: 7000 },
             { url: './' + fileName + q, label: '主站直连', timeout: 45000 }
           ];
         }
@@ -805,7 +805,7 @@
       function mountDecrypted(bundleJsonStr, usedPwd) {
         try {
           var bundle = JSON.parse(bundleJsonStr);
-          sSet(sessionStorage, 'ebook_session_key', usedPwd);
+          sSet(sessionStorage, 'xy_ebook_session_key', usedPwd);
 
           // 1. 注入全站高定样式表
           var oldMainCss = document.getElementById('app-main-css');
@@ -871,7 +871,7 @@
 
         function failAll() {
           isUnlocking = false;
-          sDel(sessionStorage, 'ebook_session_key');
+          sDel(sessionStorage, 'xy_ebook_session_key');
           if (btn) { btn.disabled = false; btn.textContent = '🔓 解密并进入个人工作台'; }
           if (!isAuto) {
             setErr('口令错误，无法解密正文，请核对后重试。');
@@ -934,7 +934,7 @@
 
       // 打开页面第一时间后台预载加密核心包（命中缓存 0ms，未命中自动选最快的 CDN）
       startLoadCore();
-      var cached = sGet(sessionStorage, 'ebook_session_key', '');
+      var cached = sGet(sessionStorage, 'xy_ebook_session_key', '');
       if (cached) unlock(cached, true);
     })();
   </script>

@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow" />
   <meta name="theme-color" content="#F5F5F7" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239a6b3f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fffdf9' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fffdf9'/%3E%3C/svg%3E" />
-  <title>《山月照清流》· 私密典籍</title>
+  <title>私密笔记 · 访问验证</title>
   <style id="lock-base-css">
     :root {
       --bg-page: #F5F5F7; --bg-card: #FFFFFF; --bg-subtle: #F2F2F5;
@@ -71,32 +73,33 @@
   <div id="lock-screen">
     <div class="lock-card" id="lock-card">
       <div class="lock-icon">🔐</div>
-      <div class="lock-title">《山月照清流》</div>
-      <div class="lock-desc">五维命理活盘 · 易经六十四卦 · 六卷精装典籍<br/>极速分包 AES-256 真加密 · 二次打开离线秒进</div>
-      <div id="unlock-form">
+      <div class="lock-title">私密空间</div>
+      <div class="lock-desc">端到端 AES-256 真加密存储<br/>输入专属访问口令以解密查看</div>
+      <form id="unlock-form" autocomplete="on">
+        <input type="text" name="username" value="private-vault" autocomplete="username" style="display:none" aria-hidden="true" tabindex="-1" />
         <div class="lock-input-wrap">
-          <input type="password" id="pwd-input" class="lock-input" placeholder="请输入访问口令" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+          <input type="password" id="pwd-input" name="password" class="lock-input" placeholder="请输入访问口令（区分大小写）" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
           <button type="button" id="toggle-eye" class="toggle-eye" title="显示/隐藏口令" aria-label="显示或隐藏口令">👁</button>
         </div>
-        <button type="button" id="unlock-btn" class="lock-submit">🔓 解密并进入个人工作台</button>
+        <button type="submit" id="unlock-btn" class="lock-submit">🔓 验证并解锁</button>
         <div class="load-bar-wrap" id="load-bar-wrap">
           <div class="load-track"><div class="load-fill" id="load-fill"></div></div>
           <div class="load-meta">
-            <span id="load-status">正在极速预载加密典籍…</span>
+            <span id="load-status">正在加载加密数据…</span>
             <button type="button" class="retry-btn" id="retry-load-btn">重新加载</button>
           </div>
         </div>
         <div class="lock-error" id="lock-error"></div>
-      </div>
-      <div class="lock-foot" id="lock-foot">未解锁前不含任何明文 · 区分大小写 · 10万轮高强度加密</div>
+      </form>
+      <div class="lock-foot" id="lock-foot">未解锁前不含任何明文 · 严格区分大小写 · 关闭自动上锁</div>
     </div>
   </div>
   <div id="app-root"></div>
 
   <script id="lock-boot-script">
-    var VAULT_BUILD_ID = "43b2978b";
-    var VAULT_CORE_BYTES = 515298;
-    var VAULT_CACHE_NAME = "shan-yue-qing-liu-vault-v5";
+    var VAULT_BUILD_ID = "a515b2df";
+    var VAULT_CORE_BYTES = 515372;
+    var VAULT_CACHE_NAME = "shan-yue-qing-liu-vault-v6";
 
 (function(global) {
   'use strict';
@@ -752,8 +755,8 @@
       function startLoadCore() {
         if (coreLoading || coreBuffer) return;
         if (location && location.protocol === 'file:') {
-          setProgress(100, '本地离线请直接双击《山月照清流》电子书.html', false);
-          setErr('检测到以 file:// 方式打开在线加密外壳，请通过在线网址访问，或直接双击电脑里的《山月照清流》电子书.html。');
+          setProgress(100, '本地离线请直接打开电脑中的离线单文件版', false);
+          setErr('检测到以 file:// 方式打开在线加密外壳，请通过在线网址访问，或直接打开本地离线版文档。');
           return;
         }
         coreLoading = true;
@@ -767,13 +770,13 @@
           setProgress(pct, label + ' 加载中 ' + pct + '%（' + kb + ' / ' + totKb + ' KB）', false);
           if (pendingPwd) {
             var b = document.getElementById('unlock-btn');
-            if (b) b.textContent = '⏳ 载入 ' + pct + '%，完成后自动进入…';
+            if (b) b.textContent = '⏳ 载入 ' + pct + '%，完成后自动解锁…';
           }
         }, function(ab, fromCache) {
           coreLoading = false;
           coreBuffer = ab;
           var totKb = Math.round(ab.byteLength / 1024);
-          setProgress(100, fromCache ? ('✓ 本地极速缓存已就绪（' + totKb + ' KB · 0 流量秒开）') : ('✓ 加密典籍已就绪（' + totKb + ' KB · 已写入本地缓存）'), false);
+          setProgress(100, fromCache ? ('✓ 本地加密缓存已就绪（' + totKb + ' KB · 离线秒开）') : ('✓ 加密数据包已就绪（' + totKb + ' KB · 已缓存）'), false);
           if (pendingPwd) {
             var p = pendingPwd, a = pendingAuto;
             pendingPwd = null; pendingAuto = false;
@@ -783,7 +786,7 @@
           coreLoading = false;
           pendingPwd = null;
           var b = document.getElementById('unlock-btn');
-          if (b) { b.disabled = false; b.textContent = '🔓 解密并进入个人工作台'; }
+          if (b) { b.disabled = false; b.textContent = '🔓 验证并解锁'; }
           setProgress(0, '当前网络波动，加密包未下完', true);
           setErr('请点击「重新加载」或切换网络后重试（加载成功后下次将自动离线秒开）。');
         });
@@ -822,9 +825,9 @@
           if (ls && ls.parentNode) ls.parentNode.removeChild(ls);
           var ar = document.getElementById('app-root');
           if (ar) ar.innerHTML = bundle.html || '';
-          document.title = '《山月照清流：小余的生命使用说明书》';
+          if (bundle.title) document.title = bundle.title;
 
-          // 3. 挂载并启动完整五维命理引擎
+          // 3. 挂载并启动完整交互引擎
           if (typeof initFlagshipApp !== 'function') {
             var sc = document.createElement('script');
             sc.id = 'app-engine-script';
@@ -833,7 +836,7 @@
           }
           if (typeof initFlagshipApp === 'function') {
             initFlagshipApp(true);
-            // 4. 后台静默解密加载 6 张高清原盘截图（0 阻塞首屏！）
+            // 4. 后台静默解密加载异步高清附件（0 阻塞首屏！）
             setTimeout(function() { loadDeferredShots(usedPwd); }, 120);
           } else {
             throw new Error('应用引擎脚本初始化异常，请刷新重试');
@@ -841,16 +844,17 @@
         } catch (initErr) {
           isUnlocking = false;
           var btn = document.getElementById('unlock-btn');
-          if (btn) { btn.disabled = false; btn.textContent = '🔓 解密并进入个人工作台'; }
-          setErr('正文已解开，但初始化遇到环境限制：' + (initErr && initErr.message ? initErr.message : '请刷新重试'));
+          if (btn) { btn.disabled = false; btn.textContent = '🔓 验证并解锁'; }
+          setErr('内容已解密，但初始化遇到环境限制：' + (initErr && initErr.message ? initErr.message : '请刷新重试'));
         }
       }
 
       function unlock(rawPwd, isAuto) {
         if (isUnlocking) return;
+        // 严格区分大小写：仅做全角字符转半角并清除首尾空格与零宽字符
         var cleanPwd = String(rawPwd || '').replace(/[\uFF01-\uFF5E]/g, function(ch) {
           return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
-        }).replace(/[\s\u200B-\u200D\uFEFF]/g, '');
+        }).replace(/^[\s\u200B-\u200D\uFEFF]+|[\s\u200B-\u200D\uFEFF]+$/g, '');
         if (!cleanPwd) {
           if (!isAuto) setErr('请先输入访问口令。');
           return;
@@ -858,43 +862,31 @@
         var btn = document.getElementById('unlock-btn');
         var card = document.getElementById('lock-card');
 
-        // 如果用户手速飞快，在核心包还没下完时就点了按钮：自动排队等待，下完即刻秒进！
         if (!coreBuffer) {
           pendingPwd = cleanPwd;
           pendingAuto = !!isAuto;
-          if (btn) { btn.disabled = true; btn.textContent = '⏳ 正在载入加密包，完成后自动进入…'; }
+          if (btn) { btn.disabled = true; btn.textContent = '⏳ 正在载入加密包，完成后自动解锁…'; }
           if (!coreLoading) startLoadCore();
           return;
         }
 
         isUnlocking = true;
-        if (btn) { btn.disabled = true; btn.textContent = '🔓 正在本地解密中…'; }
+        if (btn) { btn.disabled = true; btn.textContent = '🔓 正在高强度验证解密…'; }
         setErr('');
 
         function failAll() {
           isUnlocking = false;
           sDel(sessionStorage, 'xy_ebook_session_key');
-          if (btn) { btn.disabled = false; btn.textContent = '🔓 解密并进入个人工作台'; }
+          if (btn) { btn.disabled = false; btn.textContent = '🔓 验证并解锁'; }
           if (!isAuto) {
-            setErr('口令错误，无法解密正文，请核对后重试。');
+            setErr('口令错误（注意严格区分大小写），请核对后重试。');
             if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
           }
         }
 
-        function tryDecrypt(pwd, allowLowerRetry) {
-          window.VaultCrypto.decryptBinary(pwd, coreBuffer, function(bundleStr) {
-            mountDecrypted(bundleStr, pwd);
-          }, function() {
-            var lower = pwd.toLowerCase();
-            if (allowLowerRetry && lower !== pwd) {
-              tryDecrypt(lower, false);
-            } else {
-              failAll();
-            }
-          });
-        }
-
-        tryDecrypt(cleanPwd, false);
+        window.VaultCrypto.decryptBinary(cleanPwd, coreBuffer, function(bundleStr) {
+          mountDecrypted(bundleStr, cleanPwd);
+        }, failAll);
       }
 
       // 初始化锁屏界面与主题色
@@ -903,6 +895,7 @@
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-skin', skin);
 
+      var form = document.getElementById('unlock-form');
       var btn = document.getElementById('unlock-btn');
       var inp = document.getElementById('pwd-input');
       var eye = document.getElementById('toggle-eye');
@@ -927,12 +920,8 @@
         }
       }
 
+      if (form) form.addEventListener('submit', triggerUnlock);
       if (btn) btn.addEventListener('click', triggerUnlock);
-      if (inp) {
-        inp.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter' || e.keyCode === 13) triggerUnlock(e);
-        });
-      }
 
       // 打开页面第一时间后台预载加密核心包（命中缓存 0ms，未命中自动选最快的 CDN）
       startLoadCore();

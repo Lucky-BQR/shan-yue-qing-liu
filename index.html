@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f2efe9" />
+  <meta name="theme-color" content="#F5F5F7" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239a6b3f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fffdf9' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fffdf9'/%3E%3C/svg%3E" />
   <title>《山月照清流》· 私密典籍</title>
   <style id="lock-base-css">
     :root {
-      --bg-page: #f2efe9; --bg-card: #ffffff; --bg-subtle: #f4eee3;
-      --text-main: #231f1b; --text-muted: #7d746b; --border: rgba(60,50,40,0.12);
-      --accent: #9a6b3f; --accent-soft: rgba(154,107,63,0.13); --accent-deep: #7a4e26;
-      --accent-grad: linear-gradient(90deg, #9a6b3f, #e0b46c, #9a6b3f);
-      --glow-1: rgba(206,158,92,0.16); --glow-2: rgba(182,128,72,0.1);
-      --card-shine: rgba(255,255,255,0.75); --shadow: 0 12px 36px rgba(36,28,20,0.08);
+      --bg-page: #F5F5F7; --bg-card: #FFFFFF; --bg-subtle: #F2F2F5;
+      --text-main: #1D1D1F; --text-muted: #86868B; --border: rgba(0,0,0,0.08);
+      --accent: #A06B38; --accent-soft: rgba(160,107,56,0.11); --accent-deep: #7C4F23;
+      --accent-grad: linear-gradient(90deg, #1A1D29, #A06B38, #E0B46C);
+      --glow-1: rgba(206,158,92,0.08); --glow-2: rgba(124,92,255,0.05);
+      --card-shine: rgba(255,255,255,0.85); --shadow: 0 12px 36px rgba(0,0,0,0.06);
       --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-    [data-skin="jade"] { --bg-page: #eaf2f0; --bg-card: #fcfffe; --bg-subtle: #e7f2ef; --text-main: #182f2c; --text-muted: #5d7b76; --border: rgba(29,122,108,0.16); --accent: #1d7a6c; --accent-soft: rgba(29,122,108,0.13); --accent-deep: #135a4f; --accent-grad: linear-gradient(90deg,#1d7a6c,#5cbca9,#c89d54); --glow-1: rgba(45,168,148,0.18); }
-    [data-skin="sakura"] { --bg-page: #f8eff2; --bg-card: #ffffff; --bg-subtle: #f7ebee; --text-main: #352129; --text-muted: #8a6c76; --border: rgba(192,88,117,0.16); --accent: #c05875; --accent-soft: rgba(192,88,117,0.13); --accent-deep: #963954; --accent-grad: linear-gradient(90deg,#c05875,#ea9bb0,#d8a675); --glow-1: rgba(235,134,162,0.2); }
-    [data-skin="matcha"] { --bg-page: #edf2e8; --bg-card: #fdfef9; --bg-subtle: #ebf1e4; --text-main: #232d21; --text-muted: #6c7c67; --border: rgba(79,121,66,0.16); --accent: #4f7942; --accent-soft: rgba(79,121,66,0.13); --accent-deep: #36572c; --accent-grad: linear-gradient(90deg,#4f7942,#8db677,#c2a05a); --glow-1: rgba(114,164,96,0.18); }
-    [data-theme="dark"] { --bg-page: #000000; --bg-card: #16181f; --bg-subtle: #1f222c; --text-main: #f2efe9; --text-muted: #93929a; --border: rgba(255,255,255,0.11); --accent: #dfb16c; --accent-soft: rgba(223,177,108,0.16); --accent-deep: #f4d092; --accent-grad: linear-gradient(90deg,#b88339,#f4d092,#b88339); --glow-1: rgba(223,177,108,0.14); --card-shine: rgba(255,242,214,0.06); --shadow: 0 16px 42px rgba(0,0,0,0.52); }
-    [data-skin="nebula"] { --bg-page: #0c0918; --bg-card: #19142c; --bg-subtle: #241d3d; --text-main: #f0eaff; --text-muted: #9e92be; --border: rgba(206,180,255,0.16); --accent: #c59bff; --accent-soft: rgba(197,155,255,0.18); --accent-deep: #e2caff; --accent-grad: linear-gradient(90deg,#9d68f0,#e6b8ff,#f3c677); --glow-1: rgba(173,108,255,0.2); }
+    [data-skin="jade"] { --bg-page: #EFF5F4; --bg-card: #FFFFFF; --bg-subtle: #EAF2F0; --text-main: #182f2c; --text-muted: #5d7b76; --border: rgba(29,122,108,0.14); --accent: #1d7a6c; --accent-soft: rgba(29,122,108,0.12); --accent-deep: #135a4f; --accent-grad: linear-gradient(90deg,#1d7a6c,#5cbca9,#c89d54); --glow-1: rgba(45,168,148,0.12); }
+    [data-skin="sakura"] { --bg-page: #FAF2F4; --bg-card: #FFFFFF; --bg-subtle: #F6EBEE; --text-main: #352129; --text-muted: #8a6c76; --border: rgba(192,88,117,0.14); --accent: #c05875; --accent-soft: rgba(192,88,117,0.12); --accent-deep: #963954; --accent-grad: linear-gradient(90deg,#c05875,#ea9bb0,#d8a675); --glow-1: rgba(235,134,162,0.14); }
+    [data-skin="matcha"] { --bg-page: #F0F4EC; --bg-card: #FFFFFF; --bg-subtle: #EBF0E5; --text-main: #232d21; --text-muted: #6c7c67; --border: rgba(79,121,66,0.14); --accent: #4f7942; --accent-soft: rgba(79,121,66,0.12); --accent-deep: #36572c; --accent-grad: linear-gradient(90deg,#4f7942,#8db677,#c2a05a); --glow-1: rgba(114,164,96,0.12); }
+    [data-theme="dark"] { --bg-page: #080A12; --bg-card: #141722; --bg-subtle: #1C2030; --text-main: #F5F5F7; --text-muted: #93929a; --border: rgba(255,255,255,0.1); --accent: #dfb16c; --accent-soft: rgba(223,177,108,0.16); --accent-deep: #f4d092; --accent-grad: linear-gradient(90deg,#b88339,#f4d092,#b88339); --glow-1: rgba(124,92,255,0.18); --card-shine: rgba(255,242,214,0.06); --shadow: 0 16px 42px rgba(0,0,0,0.52); }
+    [data-skin="nebula"] { --bg-page: #0D091A; --bg-card: #18132B; --bg-subtle: #231C3C; --text-main: #f0eaff; --text-muted: #9e92be; --border: rgba(206,180,255,0.16); --accent: #c59bff; --accent-soft: rgba(197,155,255,0.18); --accent-deep: #e2caff; --accent-grad: linear-gradient(90deg,#9d68f0,#e6b8ff,#f3c677); --glow-1: rgba(173,108,255,0.22); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-main); -webkit-tap-highlight-color: transparent; }
     #lock-screen {
@@ -51,9 +51,10 @@
     }
     .lock-input:focus { border-color: var(--accent); background: var(--bg-card); box-shadow: 0 0 0 3px var(--accent-soft); }
     .toggle-eye { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: none; color: var(--text-muted); font-size: 16px; cursor: pointer; padding: 5px; }
-    .lock-submit { width: 100%; padding: 13.5px; border: none; border-radius: 15px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; -webkit-appearance: none; transition: transform 0.14s, opacity 0.16s; }
+    .lock-submit { width: 100%; padding: 13.5px; border: none; border-radius: 15px; background: linear-gradient(135deg, #1A1D29, #2E293D); color: #F2D7A8; font-size: 15px; font-weight: 700; cursor: pointer; -webkit-appearance: none; transition: transform 0.14s, opacity 0.16s; box-shadow: 0 6px 18px rgba(26,29,41,0.18); }
     .lock-submit:active { transform: scale(0.98); }
-    [data-theme="dark"] .lock-submit { color: #151822; }
+    [data-skin="jade"] .lock-submit, [data-skin="sakura"] .lock-submit, [data-skin="matcha"] .lock-submit { background: var(--accent); color: #fff; box-shadow: 0 6px 16px var(--accent-soft); }
+    [data-theme="dark"] .lock-submit { background: var(--accent); color: #151822; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
     .lock-submit:disabled { opacity: 0.65; cursor: wait; }
     .load-bar-wrap { margin-top: 13px; }
     .load-track { height: 4px; width: 100%; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
@@ -93,8 +94,8 @@
   <div id="app-root"></div>
 
   <script id="lock-boot-script">
-    var VAULT_BUILD_ID = "8ea98f37";
-    var VAULT_CORE_BYTES = 491456;
+    var VAULT_BUILD_ID = "2dfc9c55";
+    var VAULT_CORE_BYTES = 515315;
     var VAULT_CACHE_NAME = "shan-yue-qing-liu-vault-v4";
 
 (function(global) {

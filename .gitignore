@@ -1,5 +1,6 @@
 # 严禁将任何明文原稿、本地免密版与 PDF 推送至公网仓库
 *.md
 *.pdf
+*.zip
 《*》*.html
 !index.html

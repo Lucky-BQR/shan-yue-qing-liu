@@ -97,8 +97,8 @@
   <div id="app-root"></div>
 
   <script id="lock-boot-script">
-    var VAULT_BUILD_ID = "0ab0923f";
-    var VAULT_CORE_BYTES = 602663;
+    var VAULT_BUILD_ID = "caf2d463";
+    var VAULT_CORE_BYTES = 611220;
     var VAULT_CACHE_NAME = "shan-yue-qing-liu-vault-v6";
 
 (function(global) {
@@ -825,7 +825,26 @@
           if (ls && ls.parentNode) ls.parentNode.removeChild(ls);
           var ar = document.getElementById('app-root');
           if (ar) ar.innerHTML = bundle.html || '';
-          if (bundle.title) document.title = bundle.title;
+          if (bundle.title) {
+            document.title = bundle.title;
+            var tEl = document.querySelector('title');
+            if (tEl) tEl.textContent = bundle.title;
+            // 微信内置浏览器兼容：解锁后强制触发原生顶栏刷新为正式书名（未解锁前锁屏页仍零泄露）
+            if (/MicroMessenger/i.test(navigator.userAgent || '')) {
+              setTimeout(function() {
+                try {
+                  document.title = bundle.title;
+                  var ifr = document.createElement('iframe');
+                  ifr.style.display = 'none';
+                  ifr.src = 'about:blank';
+                  ifr.onload = function() {
+                    setTimeout(function() { if (ifr.parentNode) ifr.parentNode.removeChild(ifr); }, 20);
+                  };
+                  document.body.appendChild(ifr);
+                } catch (e) {}
+              }, 120);
+            }
+          }
 
           // 3. 挂载并启动完整交互引擎
           if (typeof initFlagshipApp !== 'function') {
